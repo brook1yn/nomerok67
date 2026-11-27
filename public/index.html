@@ -242,6 +242,72 @@
   footer a { color: inherit; }
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(120px); background: var(--panel2); border: 1px solid var(--line); padding: 12px 18px; border-radius: 12px; font-weight: 700; transition: transform .3s; z-index: 50; max-width: 90vw; }
   .toast.show { transform: translateX(-50%); }
+
+  /* кейс: шапка и содержимое */
+  .case { cursor: pointer; position: relative; }
+  .case .badge { position: absolute; top: 10px; right: 10px; z-index: 2; font-family: var(--head); font-size: 11px; letter-spacing: 1px; padding: 4px 8px; border-radius: 6px; background: var(--c); color: #0c0e13; }
+  .carodds .more { color: var(--muted); font-size: 11px; justify-content: center; }
+  .casehead { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .casehead h3 { margin: 0; font-family: var(--head); font-weight: 400; font-size: 22px; color: var(--c); }
+  .casehead .spacer { flex: 1; }
+  .contents { margin-top: 26px; text-align: left; border-top: 1px solid var(--line); padding-top: 18px; }
+  .contents h4 { font-family: var(--head); font-weight: 400; font-size: 15px; letter-spacing: 1px; color: var(--muted); margin: 0 0 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .contents h4 small { font-family: Manrope; font-weight: 800; font-size: 12px; color: var(--text); }
+  .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 18px; }
+  .ci { background: radial-gradient(100% 80% at 50% 20%, color-mix(in srgb, var(--c) 26%, var(--panel2)), var(--panel2) 75%); border: 1px solid var(--line); border-bottom: 3px solid var(--c); border-radius: 12px; padding: 10px 8px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  .ci .carpic.photo { max-width: 130px; height: 70px; }
+  .ci b { font-size: 12px; line-height: 1.2; min-height: 29px; display: flex; align-items: center; }
+  .ci .ch { font-family: var(--head); font-size: 13px; color: var(--c); }
+  .ci small { color: var(--muted); font-size: 11px; font-weight: 700; }
+  .ci .rn { font-family: var(--head); font-size: 11px; letter-spacing: 1px; color: var(--c); }
+
+  /* апгрейд машин */
+  .stake .it .carpic.photo { width: 54px; height: 30px; }
+  .targets { max-height: 380px; overflow: auto; padding-right: 4px; }
+  .targets .sep { font-family: var(--head); font-size: 12px; letter-spacing: 1px; color: var(--muted); margin: 8px 0 2px; }
+  .tg.car { gap: 8px; justify-content: flex-start; text-align: left; }
+  .tg.car .carpic.photo { width: 52px; height: 30px; flex: none; }
+  .tg.car span { display: flex; flex-direction: column; line-height: 1.2; }
+  .tg.car small { font-size: 11px; }
+  .pk .carpic.photo { width: 120px; height: 62px; }
+  .pk .cn { color: var(--text); font-size: 12px; }
+  .result .carpic.photo { width: 180px; height: auto; display: inline-block; vertical-align: middle; }
+
+  /* профиль */
+  .me { cursor: pointer; border-radius: 10px; padding: 3px 8px 3px 3px; }
+  .me:hover { background: var(--panel2); }
+  .fi { cursor: pointer; }
+  .modal { position: fixed; inset: 0; z-index: 40; background: rgba(5,6,10,.72); backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding: 40px 14px; overflow: auto; }
+  .mbox { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; width: 100%; max-width: 860px; padding: 24px; position: relative; }
+  .mbox .x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 10px; background: var(--panel2); color: var(--muted); font-size: 16px; }
+  .mbox .x:hover { color: var(--text); }
+  .phead { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .phead img, .phead .noava { width: 72px; height: 72px; border-radius: 50%; background: var(--panel2); }
+  .phead h3 { margin: 0; font-family: var(--head); font-weight: 400; font-size: 24px; }
+  .phead small { color: var(--muted); font-weight: 700; font-size: 13px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .st { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .st b { display: block; font-family: var(--head); font-weight: 400; font-size: 22px; color: var(--c, var(--text)); }
+  .st span { color: var(--muted); font-size: 12px; font-weight: 800; }
+  .prow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .pbox { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .pbox .t { color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .5px; }
+  .pbox .line { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+  .pbox .line span { margin-left: auto; }
+  .pbox .carpic.photo { width: 110px; height: 60px; margin: 0; }
+  .tiersbar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; background: var(--panel); }
+  .ptabs { display: flex; gap: 6px; margin: 22px 0 12px; }
+  .ptabs .chip { font-size: 13px; }
+  .hrow .when { color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; min-width: 92px; }
+  .hrow .src { color: var(--muted); font-size: 12px; font-weight: 700; }
+  .hrow .nm { font-weight: 800; }
+  .urow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--panel2); border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 12px; padding: 8px 12px; font-size: 13px; }
+  .urow .items { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+  .urow .carpic.photo { width: 46px; height: 26px; margin: 0; }
+  .urow .arr { color: var(--muted); font-weight: 800; }
+  .urow .res { margin-left: auto; font-weight: 800; }
+  .loadmore { display: block; margin: 12px auto 0; }
+  @media (max-width: 700px) { .stats { grid-template-columns: repeat(2, 1fr); } .prow { grid-template-columns: 1fr; } .mbox { padding: 18px 14px; } .hrow .when { min-width: 0; } }
   @media (max-width: 900px) {
     .cases { grid-template-columns: repeat(2, 1fr); }
     .upg { grid-template-columns: 1fr; }
@@ -269,7 +335,7 @@
     <div id="topUser" class="hidden" style="display:flex;align-items:center;gap:14px">
       <span id="online" class="pill">не в игре</span>
       <span class="bal" id="bal">— ₽</span>
-      <div class="me"><img id="ava" alt="" /><span id="uname"></span></div>
+      <div class="me" id="meBtn" title="Мой профиль"><img id="ava" alt="" /><span id="uname"></span></div>
       <button class="ghost" id="logout">Выйти</button>
     </div>
   </div>
@@ -333,17 +399,27 @@
     <div class="stage hidden" id="vCases">
       <div id="caseList" class="cases"></div>
       <div id="caseOpen" class="opening hidden">
-        <div class="roulette"><div class="strip" id="strip"></div></div>
-        <div class="rarity"><div class="name" id="cName">&nbsp;</div><div class="price" id="cPrice">&nbsp;</div></div>
-        <div class="controls">
-          <button class="roll" id="caseAgain">ОТКРЫТЬ ЕЩЁ<small id="caseAgainCost"></small></button>
+        <div class="casehead">
           <button class="sub" id="caseBack">← К КЕЙСАМ</button>
+          <h3 id="caseTitle"></h3>
+          <span class="spacer"></span>
           <label class="sub">СКОРОСТЬ
             <select id="caseSpeed"><option value="1">x1</option><option value="2">x2</option><option value="4">x4</option></select>
           </label>
         </div>
+        <div class="roulette"><div class="strip" id="strip"></div></div>
+        <div class="rarity"><div class="name" id="cName">&nbsp;</div><div class="price" id="cPrice">&nbsp;</div></div>
+        <div class="controls">
+          <button class="roll" id="caseAgain">ОТКРЫТЬ<small id="caseAgainCost"></small></button>
+        </div>
+        <div class="msg" id="caseMsg"></div>
+        <div class="contents">
+          <h4 id="carsHead">МАШИНЫ В КЕЙСЕ <small id="carsTotal"></small></h4>
+          <div class="cgrid" id="caseCars"></div>
+          <h4>НОМЕРА <small>случайные примеры каждой редкости</small><button class="ghost" id="reroll">🎲 другие номера</button></h4>
+          <div class="cgrid" id="casePlates"></div>
+        </div>
       </div>
-      <div class="msg" id="caseMsg"></div>
       <div class="notice hidden needGame">Сайт ещё не знает твой баланс рублей. Зайди в игру <b>The Hunt For Numbers</b> хотя бы на минуту — и обнови страницу.</div>
     </div>
 
@@ -352,7 +428,7 @@
       <div class="upg">
         <div class="upg-col">
           <h4>СТАВКА <span id="stakeSum">0 ₽</span></h4>
-          <div class="stake" id="stake"><div class="hintbox">Выбери номера ниже (до 6 шт.).<br />Они сгорят, если апгрейд не удастся.</div></div>
+          <div class="stake" id="stake"></div>
         </div>
         <div class="upg-go">
           <div class="gauge" id="gauge">
@@ -377,7 +453,7 @@
 
     <div id="carsBox" class="hidden">
       <h2>Мои машины</h2>
-      <p class="hint">Машины из автокейсов. «Забрать в игру» — машина появится в гараже. Если такая уже есть — придёт повторкой в автопарк (её можно продать в игре).</p>
+      <p class="hint">Машины из кейсов и апгрейда. «Забрать в игру» — машина появится в гараже. Если такая уже есть — придёт повторкой в автопарк (её можно продать в игре). Машину можно поставить в апгрейд — там она стоит как повторка (12% цены).</p>
       <div class="grid" id="carInv"></div>
       <div class="hist" id="carHist" style="margin-top:10px"></div>
     </div>
@@ -403,13 +479,14 @@
 </main>
 <footer>Сайт игры The Hunt For Numbers · Вход через Roblox OAuth · Пароль сайту не передаётся · <a href="/privacy.html">Конфиденциальность</a> · <a href="/terms.html">Условия</a></footer>
 <div class="toast" id="toast"></div>
+<div class="modal hidden" id="profile"><div class="mbox"><button class="x" id="profClose" title="Закрыть">✕</button><div id="profBody"></div></div></div>
 
 <script src="/js/plates.js"></script>
 <script>
 const $ = (s) => document.querySelector(s);
 const RUS_L = "АВЕКМНОРСТУХ".split(""), BY_L = "ABEIKMHOPCTX".split(""), KZ_L = "ABCDEFGHJKLMNPRSTUVWXYZ".split(""), D = "0123456789".split("");
 const fmt = (n) => Math.round(Number(n)).toLocaleString("ru-RU").replace(/,/g, " ");
-let CFG = { rollCost: 500, cases: [], sellMid: [0,250,350,1050,4250,14000,250000], upgrade: { edge: .85, maxChance: .75, maxItems: 6 } };
+let CFG = { rollCost: 500, cases: [], sellMid: [0,250,350,1050,4250,14000,250000], upgrade: { edge: .85, maxChance: .75, maxItems: 10, cars: [] } };
 const RAR = window.Plates ? window.Plates.RARITIES : [];
 let state = { me: null, mode: "roll", country: "RUS", busy: false, autoLeft: 0, plates: [], history: [], cars: [], carHistory: [], feedLast: 0, feedLastCar: 0 };
 
@@ -621,25 +698,37 @@ document.addEventListener("keydown", (e) => { if (e.code === "Space" && state.me
 
 // ---------- Кейсы ----------
 let currentCase = null;
+const carTotalOf = (cs) => (cs.cars || []).reduce((a, c) => a + c.chance, 0);
+function plateChances(cs) {
+  const total = cs.weights.reduce((a, b) => a + b, 0);
+  const k = (100 - carTotalOf(cs)) / total; // шанс номера с учётом шанса машины
+  return cs.weights.map((w) => w * k);
+}
 function renderCases() {
   $("#caseList").replaceChildren(...CFG.cases.map((cs) => {
     const el = document.createElement("div"); el.className = "case"; el.style.setProperty("--c", cs.color);
     const total = cs.weights.reduce((a, b) => a + b, 0);
-    const carTotal = (cs.cars || []).reduce((a, c) => a + c.chance, 0);
-    const k = (100 - carTotal) / total; // шанс номера с учётом шанса машины
-    const odds = cs.weights.map((w, t) => (w ? `<div style="--c:${RAR[t].color}"><i></i>${RAR[t].name}<span>${pct(w * k)}</span></div>` : "")).join("");
+    const pc = plateChances(cs);
+    const odds = cs.weights.map((w, t) => (w ? `<div style="--c:${RAR[t].color}"><i></i>${RAR[t].name}<span>${pct(pc[t])}</span></div>` : "")).join("");
     const bar = cs.weights.map((w, t) => (w ? `<i style="width:${(w / total) * 100}%;background:${RAR[t].color}"></i>` : "")).join("");
-    const carOdds = cs.cars ? `<div class="carodds"><div class="t">МАШИНЫ</div>${cs.cars.map((c) => `<div style="--cc:${c.color}">${c.image ? `<img class="mini" src="${c.image}" alt="">` : "🚗"} ${c.name}<span>${pct(c.chance)}</span></div>`).join("")}</div>` : "";
-    el.innerHTML = `${cs.cars ? "" : '<div class="crate"></div>'}<h3>${cs.name}</h3>${carOdds}<div class="oddsbar">${bar}</div><div class="odds">${odds}</div>`;
+    let carOdds = "";
+    if (cs.cars) {
+      // на карточке — самые дорогие машины, полный список внутри кейса
+      const top = [...cs.cars].sort((a, b) => b.value - a.value).slice(0, 4);
+      const rest = cs.cars.length - top.length;
+      carOdds = `<div class="carodds"><div class="t">МАШИНЫ · ${pct(carTotalOf(cs))}</div>${top.map((c) => `<div style="--cc:${c.color}">${c.image ? `<img class="mini" src="${c.image}" alt="">` : "🚗"} ${esc(c.name)}<span>${pct(c.chance)}</span></div>`).join("")}${rest > 0 ? `<div class="more">и ещё ${rest} — смотри внутри</div>` : ""}</div>`;
+    }
+    el.innerHTML = `${cs.isNew ? '<span class="badge">NEW</span>' : ""}${cs.cars ? "" : '<div class="crate"></div>'}<h3>${esc(cs.name)}</h3>${carOdds}<div class="oddsbar">${bar}</div><div class="odds">${odds}</div>`;
     if (cs.cars) {
       const cov = document.createElement("div"); cov.className = "cover";
       for (const src of cs.coverImages || []) { const i = document.createElement("img"); i.src = src; i.alt = ""; cov.append(i); }
       if (!cov.children.length) cov.append(carSvg(cs.color));
-      el.prepend(cov);
+      el.querySelector("h3").before(cov);
     }
     const b = document.createElement("button"); b.className = "roll"; b.innerHTML = `ОТКРЫТЬ<small>${fmt(cs.price)} ₽</small>`;
-    b.onclick = () => openCase(cs);
+    b.onclick = (e) => { e.stopPropagation(); if (state.busy) return; showCase(cs); openCase(); };
     el.append(b);
+    el.onclick = () => showCase(cs);
     return el;
   }));
 }
@@ -670,6 +759,7 @@ function carPic(car, cls = "carpic") {
   return img;
 }
 const pct = (x) => (x >= 1 ? +x.toFixed(2) : +x.toPrecision(2)).toString().replace(".", ",") + "%";
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
 function carTile(car) {
   const t = document.createElement("div"); t.className = "tile car"; t.style.setProperty("--c", car.color);
   t.append(carPic(car));
@@ -677,36 +767,88 @@ function carTile(car) {
   return t;
 }
 function pickTierLocal(w) { const total = w.reduce((a, b) => a + b, 0); let r = Math.random() * total; for (let t = 1; t < w.length; t++) { r -= w[t]; if (r < 0) return t; } return w.length - 1; }
-async function openCase(cs) {
-  if (state.busy) return;
-  currentCase = cs; state.busy = true;
-  msg("#caseMsg", "");
-  $("#caseList").classList.add("hidden"); $("#caseOpen").classList.remove("hidden");
-  $("#vCases").classList.remove("reveal");
-  $("#caseAgain").disabled = true; $("#caseBack").disabled = true;
-  $("#caseAgainCost").textContent = fmt(cs.price) + " ₽";
-  // лента-рулетка
-  const N = 56, WIN = 48;
+// машина для ленты-рулетки (только для красоты): дешёвые мелькают чаще
+function pickCarLocal(cs) {
+  const ws = cs.cars.map((c) => Math.sqrt(c.chance));
+  let r = Math.random() * ws.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < ws.length; i++) { r -= ws[i]; if (r < 0) return cs.cars[i]; }
+  return cs.cars[0];
+}
+const N_TILES = 56, WIN_TILE = 48;
+function fillStrip(cs) {
   const strip = $("#strip"); strip.style.transition = "none"; strip.style.transform = "translateX(0)";
   const tiles = [];
-  for (let i = 0; i < N; i++) {
-    // в автокейсах в ленте иногда мелькают машины (для красоты — реальный шанс указан на кейсе)
-    if (cs.cars && Math.random() < 0.07) { tiles.push(carTile(cs.cars[(Math.random() * cs.cars.length) | 0])); continue; }
+  for (let i = 0; i < N_TILES; i++) {
+    if (cs.cars && Math.random() < 0.08) { tiles.push(carTile(pickCarLocal(cs))); continue; }
     const tier = pickTierLocal(cs.weights);
     const g = window.Plates.generateWithTier(tier) || { country: "RUS", plate: "А000АА 77" };
     tiles.push(tileFor(g.country, g.plate, tier));
   }
   strip.replaceChildren(...tiles);
+  return tiles;
+}
+function renderCaseContents(cs) {
+  const cars = [...(cs.cars || [])].sort((a, b) => b.value - a.value);
+  $("#carsHead").classList.toggle("hidden", !cars.length);
+  $("#caseCars").classList.toggle("hidden", !cars.length);
+  $("#carsTotal").textContent = cars.length ? cars.length + " шт. · общий шанс машины " + pct(carTotalOf(cs)) : "";
+  $("#caseCars").replaceChildren(...cars.map((c) => {
+    const el = document.createElement("div"); el.className = "ci"; el.style.setProperty("--c", c.color);
+    el.append(carPic(c));
+    el.insertAdjacentHTML("beforeend", `<b>${esc(c.name)}</b><small>~${fmt(c.value)} ₽ в игре</small><span class="ch">${pct(c.chance)}</span>`);
+    return el;
+  }));
+  renderCasePlates(cs);
+}
+function renderCasePlates(cs) {
+  const pc = plateChances(cs);
+  const items = [];
+  for (let t = 6; t >= 1; t--) {
+    if (!cs.weights[t]) continue;
+    const g = window.Plates.generateWithTier(t) || { country: "RUS", plate: "А000АА 77" };
+    const el = document.createElement("div"); el.className = "ci"; el.style.setProperty("--c", RAR[t].color);
+    el.append(buildPlate(g.country, g.plate, "xs").el);
+    const [a, b] = (CFG.sellRanges && CFG.sellRanges[t]) || [0, 0];
+    el.insertAdjacentHTML("beforeend", `<span class="rn">${RAR[t].name}</span><small>${fmt(a)}–${fmt(b)} ₽</small><span class="ch">${pct(pc[t])}</span>`);
+    items.push(el);
+  }
+  $("#casePlates").replaceChildren(...items);
+}
+$("#reroll").onclick = () => currentCase && renderCasePlates(currentCase);
+function showCase(cs) {
+  if (state.busy) return;
+  currentCase = cs;
+  msg("#caseMsg", "");
+  $("#caseList").classList.add("hidden"); $("#caseOpen").classList.remove("hidden");
+  $("#caseOpen").style.setProperty("--c", cs.color);
+  $("#caseTitle").textContent = cs.name;
+  $("#vCases").classList.remove("reveal");
+  $("#cName").innerHTML = "&nbsp;"; $("#cPrice").innerHTML = "&nbsp;";
+  $("#caseAgain").firstChild.textContent = "ОТКРЫТЬ";
+  $("#caseAgainCost").textContent = fmt(cs.price) + " ₽";
+  fillStrip(cs);
+  renderCaseContents(cs);
+  $("#vCases").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+async function openCase() {
+  const cs = currentCase;
+  if (!cs || state.busy) return;
+  state.busy = true;
+  msg("#caseMsg", "");
+  $("#vCases").classList.remove("reveal");
+  $("#caseAgain").disabled = true; $("#caseBack").disabled = true;
+  const tiles = fillStrip(cs);
+  const strip = $("#strip");
   try {
     const r = await api(`/api/case/${cs.id}/open`, { body: {} });
     setBalance(r.balance);
     const win = r.car ? carTile(r.car) : tileFor(r.plate.country, r.plate.plate, r.plate.tier);
-    strip.replaceChild(win, tiles[WIN]);
+    strip.replaceChild(win, tiles[WIN_TILE]);
     const speed = Number($("#caseSpeed").value);
     const tw = tiles[0].getBoundingClientRect().width + 8;
     const box = $(".roulette").getBoundingClientRect().width;
     const jitter = (Math.random() - .5) * (tw - 30);
-    const x = WIN * tw + tw / 2 - box / 2 + jitter;
+    const x = WIN_TILE * tw + tw / 2 - box / 2 + jitter;
     await new Promise((res) => requestAnimationFrame(res));
     const dur = 5.5 / speed;
     strip.style.transition = `transform ${dur}s cubic-bezier(.08,.6,.12,1)`;
@@ -723,93 +865,155 @@ async function openCase(cs) {
       reveal($("#vCases"), "#cName", "#cPrice", r.plate);
       addPlate(r.plate);
     }
+    $("#caseAgain").firstChild.textContent = "ОТКРЫТЬ ЕЩЁ";
   } catch (e) {
     handleErr(e, "#caseMsg");
-    $("#caseOpen").classList.add("hidden"); $("#caseList").classList.remove("hidden");
   } finally {
     state.busy = false; $("#caseAgain").disabled = false; $("#caseBack").disabled = false;
   }
 }
-$("#caseAgain").onclick = () => currentCase && openCase(currentCase);
-$("#caseBack").onclick = () => { $("#caseOpen").classList.add("hidden"); $("#caseList").classList.remove("hidden"); $("#vCases").classList.remove("reveal"); msg("#caseMsg", ""); };
+$("#caseAgain").onclick = () => openCase();
+$("#caseBack").onclick = () => { if (state.busy) return; $("#caseOpen").classList.add("hidden"); $("#caseList").classList.remove("hidden"); $("#vCases").classList.remove("reveal"); msg("#caseMsg", ""); };
 
 // ---------- Апгрейд ----------
-const upg = { sel: new Set(), target: 0, filter: 0, spinning: false, angle: 0 };
-function upgStake() { return state.plates.filter((p) => upg.sel.has(p.id)); }
-function upgChance() {
-  const stake = upgStake().reduce((a, p) => a + p.sellPrice, 0);
-  if (!stake || !upg.target) return 0;
-  return Math.min(CFG.upgrade.maxChance, (stake / CFG.sellMid[upg.target]) * CFG.upgrade.edge);
+// Ставка: до 10 номеров и/или машин. Цель: редкость номера или конкретная машина.
+const upg = { sel: new Set(), selCars: new Set(), target: null, filter: "all", spinning: false, angle: 0 };
+const upgMax = () => CFG.upgrade.maxItems || 10;
+const carDef = (id) => (CFG.upgrade.cars || []).find((c) => c.id === id);
+function upgStakePlates() { return state.plates.filter((p) => upg.sel.has(p.id)); }
+function upgStakeCars() { return state.cars.filter((c) => upg.selCars.has(c.id)); }
+function upgStakeSum() { return upgStakePlates().reduce((a, p) => a + p.sellPrice, 0) + upgStakeCars().reduce((a, c) => a + (c.stakeValue || 0), 0); }
+function goalOf(tg) { return !tg ? 0 : tg.car ? (carDef(tg.car) || {}).value || 0 : CFG.sellMid[tg.t]; }
+function chanceFor(sum, goal) { return sum && goal ? Math.min(CFG.upgrade.maxChance, (sum / goal) * CFG.upgrade.edge) : 0; }
+function upgChance() { return chanceFor(upgStakeSum(), goalOf(upg.target)); }
+const pctTxt = (ch) => (ch * 100).toFixed(ch < .01 ? 2 : ch < .1 ? 1 : 0) + "%";
+function targetBlocked(tg, sum, maxTier, carIds) {
+  if (!sum) return false;
+  if (goalOf(tg) <= sum) return true;
+  if (tg.t && tg.t <= maxTier) return true;
+  if (tg.car && carIds.has(tg.car)) return true;
+  return false;
 }
 function setArc(ch) {
   const L = 2 * Math.PI * 100;
   $("#arc").setAttribute("stroke-dasharray", `${ch * L} ${L}`);
-  $("#pct").textContent = (ch * 100).toFixed(ch < .1 ? 1 : 0) + "%";
+  $("#pct").textContent = pctTxt(ch);
 }
 function renderUpgrade() {
-  // убрать из ставки номера, которых уже нет
+  // убрать из ставки то, чего уже нет
   for (const id of [...upg.sel]) if (!state.plates.find((p) => p.id === id && p.status === "site")) upg.sel.delete(id);
-  const stake = upgStake();
-  const sum = stake.reduce((a, p) => a + p.sellPrice, 0);
-  const maxTier = stake.reduce((a, p) => Math.max(a, p.tier), 0);
-  $("#stakeSum").textContent = fmt(sum) + " ₽";
+  for (const id of [...upg.selCars]) if (!state.cars.find((c) => c.id === id && c.status === "site")) upg.selCars.delete(id);
+  const plates = upgStakePlates(), cars = upgStakeCars();
+  const n = plates.length + cars.length;
+  const sum = upgStakeSum();
+  const maxTier = plates.reduce((a, p) => Math.max(a, p.tier), 0);
+  const carIds = new Set(cars.map((c) => c.carId));
+  $("#stakeSum").textContent = fmt(sum) + " ₽ · " + n + "/" + upgMax();
   const st = $("#stake");
-  if (!stake.length) st.innerHTML = '<div class="hintbox">Выбери номера ниже (до 6 шт.).<br />Они сгорят, если апгрейд не удастся.</div>';
-  else st.replaceChildren(...stake.map((p) => {
-    const it = document.createElement("div"); it.className = "it"; it.style.setProperty("--c", p.color); it.title = "Убрать";
-    it.append(buildPlate(p.country, p.plate, "xxs").el);
-    const s = document.createElement("small"); s.textContent = fmt(p.sellPrice) + " ₽"; it.append(s);
-    it.onclick = () => { if (!upg.spinning) { upg.sel.delete(p.id); renderUpgrade(); } };
-    return it;
-  }));
+  if (!n) st.innerHTML = `<div class="hintbox">Выбери номера или машины ниже (до ${upgMax()} шт.).<br />Они сгорят, если апгрейд не удастся.</div>`;
+  else st.replaceChildren(
+    ...plates.map((p) => {
+      const it = document.createElement("div"); it.className = "it"; it.style.setProperty("--c", p.color); it.title = "Убрать";
+      it.append(buildPlate(p.country, p.plate, "xxs").el);
+      const s = document.createElement("small"); s.textContent = fmt(p.sellPrice) + " ₽"; it.append(s);
+      it.onclick = () => { if (!upg.spinning) { upg.sel.delete(p.id); renderUpgrade(); } };
+      return it;
+    }),
+    ...cars.map((c) => {
+      const it = document.createElement("div"); it.className = "it"; it.style.setProperty("--c", c.color); it.title = c.name + " — убрать";
+      it.append(carPic(c));
+      const s = document.createElement("small"); s.textContent = fmt(c.stakeValue) + " ₽"; it.append(s);
+      it.onclick = () => { if (!upg.spinning) { upg.selCars.delete(c.id); renderUpgrade(); } };
+      return it;
+    })
+  );
   // цели
-  if (upg.target && (upg.target <= maxTier || CFG.sellMid[upg.target] <= sum)) upg.target = 0;
-  $("#targets").replaceChildren(...[2, 3, 4, 5, 6].map((t) => {
-    const b = document.createElement("button"); b.className = "tg" + (upg.target === t ? " active" : ""); b.style.setProperty("--c", RAR[t].color);
-    const ch = sum ? Math.min(CFG.upgrade.maxChance, (sum / CFG.sellMid[t]) * CFG.upgrade.edge) : 0;
-    b.innerHTML = `${RAR[t].name}<small>~${fmt(CFG.sellMid[t])} ₽ · ${sum ? (ch * 100).toFixed(ch < .1 ? 1 : 0) + "%" : "—"}</small>`;
-    b.disabled = upg.spinning || (stake.length > 0 && (t <= maxTier || CFG.sellMid[t] <= sum));
-    b.onclick = () => { upg.target = t; renderUpgrade(); };
+  if (upg.target && targetBlocked(upg.target, sum, maxTier, carIds)) upg.target = null;
+  const same = (a, b) => a && b && a.t === b.t && a.car === b.car;
+  const tgBtn = (tg) => {
+    const b = document.createElement("button");
+    const ch = chanceFor(sum, goalOf(tg));
+    b.className = "tg" + (tg.car ? " car" : "") + (same(upg.target, tg) ? " active" : "");
+    if (tg.car) {
+      const c = carDef(tg.car);
+      b.style.setProperty("--c", c.color);
+      b.append(carPic(c));
+      const sp = document.createElement("span");
+      sp.innerHTML = `${esc(c.name)}<small>${fmt(c.value)} ₽ · ${sum ? pctTxt(ch) : "—"}</small>`;
+      b.append(sp);
+    } else {
+      b.style.setProperty("--c", RAR[tg.t].color);
+      b.innerHTML = `${RAR[tg.t].name}<small>~${fmt(CFG.sellMid[tg.t])} ₽ · ${sum ? pctTxt(ch) : "—"}</small>`;
+    }
+    b.disabled = upg.spinning || targetBlocked(tg, sum, maxTier, carIds);
+    b.onclick = () => { upg.target = tg; renderUpgrade(); };
     return b;
-  }));
-  $("#goalSum").textContent = upg.target ? "~" + fmt(CFG.sellMid[upg.target]) + " ₽" : "";
+  };
+  const sep = (t) => { const d = document.createElement("div"); d.className = "sep"; d.textContent = t; return d; };
+  $("#targets").replaceChildren(
+    sep("НОМЕРА"),
+    ...[2, 3, 4, 5, 6].map((t) => tgBtn({ t })),
+    sep("МАШИНЫ"),
+    ...(CFG.upgrade.cars || []).map((c) => tgBtn({ car: c.id }))
+  );
+  $("#goalSum").textContent = upg.target ? "~" + fmt(goalOf(upg.target)) + " ₽" : "";
   const ch = upgChance();
-  if (upg.sel.size) upg.hold = null;
+  if (n) upg.hold = null;
   if (!upg.spinning) {
     if (upg.hold) setArc(upg.hold.chance);
     else { setArc(ch); $("#gauge").classList.remove("win", "lose"); }
   }
   const btn = $("#upgBtn");
   btn.disabled = upg.spinning || !ch;
-  btn.lastChild.textContent = ch ? "шанс " + (ch * 100).toFixed(1) + "%" : stake.length ? "выбери цель" : "выбери ставку и цель";
+  btn.lastChild.textContent = ch ? "шанс " + pctTxt(ch) : n ? "выбери цель" : "выбери ставку и цель";
   // фильтры
-  $("#upgFilters").replaceChildren(...[0, 1, 2, 3, 4, 5].map((t) => {
-    const c = document.createElement("button"); c.className = "chip" + (upg.filter === t ? " active" : "");
-    if (t) c.style.setProperty("--c", RAR[t].color);
-    const n = state.plates.filter((p) => p.status === "site" && (!t || p.tier === t)).length;
-    c.textContent = (t ? RAR[t].name : "ВСЕ") + " · " + n;
-    c.onclick = () => { upg.filter = t; renderUpgrade(); };
+  const sitePlates = state.plates.filter((p) => p.status === "site");
+  const siteCars = state.cars.filter((c) => c.status === "site");
+  const chips = ["all", 1, 2, 3, 4, 5, 6, "cars"].map((f) => {
+    const c = document.createElement("button"); c.className = "chip" + (upg.filter === f ? " active" : "");
+    let label, cnt;
+    if (f === "all") { label = "ВСЕ"; cnt = sitePlates.length + siteCars.length; }
+    else if (f === "cars") { label = "🚗 МАШИНЫ"; cnt = siteCars.length; c.style.setProperty("--c", "rgb(255,150,60)"); }
+    else { label = RAR[f].name; cnt = sitePlates.filter((p) => p.tier === f).length; c.style.setProperty("--c", RAR[f].color); }
+    c.textContent = label + " · " + cnt;
+    c.onclick = () => { upg.filter = f; renderUpgrade(); };
     return c;
-  }));
-  const list = state.plates.filter((p) => p.status === "site" && p.tier < 6 && (!upg.filter || p.tier === upg.filter)).sort((a, b) => b.sellPrice - a.sellPrice);
-  if (!list.length) $("#picker").innerHTML = '<div class="empty">Нет номеров для апгрейда — покрути или открой кейс</div>';
-  else $("#picker").replaceChildren(...list.map((p) => {
-    const b = document.createElement("button"); b.className = "pk" + (upg.sel.has(p.id) ? " sel" : ""); b.style.setProperty("--c", p.color);
-    b.append(buildPlate(p.country, p.plate, "xs").el);
-    const s = document.createElement("span"); s.innerHTML = `<span style="color:${p.color}">${p.rarity}</span> · ${fmt(p.sellPrice)} ₽`; b.append(s);
-    b.disabled = upg.spinning || (!upg.sel.has(p.id) && upg.sel.size >= CFG.upgrade.maxItems);
-    b.onclick = () => { upg.sel.has(p.id) ? upg.sel.delete(p.id) : upg.sel.add(p.id); renderUpgrade(); };
-    return b;
-  }));
+  });
+  $("#upgFilters").replaceChildren(...chips);
+  const full = n >= upgMax();
+  const listCars = upg.filter === "all" || upg.filter === "cars" ? siteCars.slice().sort((a, b) => b.stakeValue - a.stakeValue) : [];
+  const listPlates = upg.filter === "cars" ? [] : sitePlates.filter((p) => upg.filter === "all" || p.tier === upg.filter).sort((a, b) => b.sellPrice - a.sellPrice);
+  if (!listCars.length && !listPlates.length) { $("#picker").innerHTML = '<div class="empty">Нет предметов для апгрейда — покрути или открой кейс</div>'; return; }
+  $("#picker").replaceChildren(
+    ...listCars.map((c) => {
+      const b = document.createElement("button"); b.className = "pk" + (upg.selCars.has(c.id) ? " sel" : ""); b.style.setProperty("--c", c.color);
+      b.append(carPic(c));
+      const s = document.createElement("span"); s.innerHTML = `<span class="cn">${esc(c.name)}</span><br>в апгрейде ${fmt(c.stakeValue)} ₽`; b.append(s);
+      b.disabled = upg.spinning || (!upg.selCars.has(c.id) && full);
+      b.onclick = () => { upg.selCars.has(c.id) ? upg.selCars.delete(c.id) : upg.selCars.add(c.id); renderUpgrade(); };
+      return b;
+    }),
+    ...listPlates.map((p) => {
+      const b = document.createElement("button"); b.className = "pk" + (upg.sel.has(p.id) ? " sel" : ""); b.style.setProperty("--c", p.color);
+      b.append(buildPlate(p.country, p.plate, "xs").el);
+      const s = document.createElement("span"); s.innerHTML = `<span style="color:${p.color}">${p.rarity}</span> · ${fmt(p.sellPrice)} ₽`; b.append(s);
+      b.disabled = upg.spinning || (!upg.sel.has(p.id) && full);
+      b.onclick = () => { upg.sel.has(p.id) ? upg.sel.delete(p.id) : upg.sel.add(p.id); renderUpgrade(); };
+      return b;
+    })
+  );
 }
 $("#upgBtn").onclick = async () => {
-  const ids = [...upg.sel]; const target = upg.target;
-  if (!ids.length || !target || upg.spinning) return;
-  const names = upgStake().map((p) => p.plate).join(", ");
-  if (!confirm(`Поставить ${ids.length} шт. (${names}) на ${RAR[target].name} с шансом ${(upgChance() * 100).toFixed(1)}%?\nПри неудаче номера сгорят.`)) return;
+  const ids = [...upg.sel], carIds = [...upg.selCars], target = upg.target;
+  if ((!ids.length && !carIds.length) || !target || upg.spinning) return;
+  const names = [...upgStakePlates().map((p) => p.plate), ...upgStakeCars().map((c) => c.name)].join(", ");
+  const goalName = target.car ? carDef(target.car).name : RAR[target.t].name;
+  if (!confirm(`Поставить ${ids.length + carIds.length} шт. (${names}) на ${goalName} с шансом ${pctTxt(upgChance())}?\nПри неудаче всё поставленное сгорит.`)) return;
   upg.spinning = true; renderUpgrade(); $("#upgResult").textContent = "";
   try {
-    const r = await api("/api/upgrade", { body: { plateIds: ids, targetTier: target } });
+    const body = { plateIds: ids, carIds };
+    if (target.car) body.targetCar = target.car; else body.targetTier = target.t;
+    const r = await api("/api/upgrade", { body });
     setArc(r.chance);
     // стрелка: несколько оборотов и остановка на результате (зелёная дуга — выигрыш)
     const arrow = $("#arrow");
@@ -818,18 +1022,24 @@ $("#upgBtn").onclick = async () => {
     arrow.style.transform = `rotate(${final}deg)`;
     upg.angle = final;
     await new Promise((res) => setTimeout(res, 4300));
-    for (const id of ids) { const p = state.plates.find((x) => x.id === id); if (p) p.status = "upgraded"; }
     state.plates = state.plates.filter((p) => !ids.includes(p.id));
-    upg.sel.clear();
+    state.cars = state.cars.filter((c) => !carIds.includes(c.id));
+    upg.sel.clear(); upg.selCars.clear();
     $("#gauge").classList.add(r.win ? "win" : "lose");
     upg.hold = { chance: r.chance, win: r.win };
-    if (r.win) {
+    const res = $("#upgResult");
+    if (r.win && r.car) {
+      state.cars.unshift(r.car); renderInv();
+      res.innerHTML = `<b style="color:var(--ok);font-family:var(--head);font-size:20px">УСПЕХ!</b> `;
+      res.append(carPic(r.car));
+      res.insertAdjacentHTML("beforeend", ` <b style="color:${r.car.color}">${esc(r.car.name)}</b> · забери в «Мои машины»`);
+    } else if (r.win) {
       addPlate(r.plate, true);
-      const res = $("#upgResult"); res.innerHTML = `<b style="color:var(--ok);font-family:var(--head);font-size:20px">УСПЕХ!</b> `;
+      res.innerHTML = `<b style="color:var(--ok);font-family:var(--head);font-size:20px">УСПЕХ!</b> `;
       res.append(buildPlate(r.plate.country, r.plate.plate, "sm").el);
       res.insertAdjacentHTML("beforeend", ` <b style="color:${r.plate.color}">${r.plate.rarity}</b> · ${fmt(r.plate.sellPrice)} ₽`);
     } else {
-      $("#upgResult").innerHTML = '<b style="color:var(--bad);font-family:var(--head);font-size:20px">НЕ ПОВЕЗЛО</b> <span style="color:var(--muted)">— номера сгорели</span>';
+      res.innerHTML = '<b style="color:var(--bad);font-family:var(--head);font-size:20px">НЕ ПОВЕЗЛО</b> <span style="color:var(--muted)">— ставка сгорела</span>';
     }
     loadPlates();
   } catch (e) { toast(e.message); }
@@ -848,7 +1058,8 @@ function renderCars() {
     r.append(carPic(c));
     const n = document.createElement("b"); n.textContent = c.name; n.style.color = c.color;
     const s = document.createElement("span"); s.className = "s " + c.status;
-    s.textContent = c.status === "delivered" ? "✓ В игре" + (c.note ? " · " + c.note : "") : "✕ " + (c.note || "Не выдана");
+    s.textContent = c.status === "delivered" ? "✓ В игре" + (c.note ? " · " + c.note : "") : c.status === "upgraded" ? "⬆ " + (c.note || "Апгрейд") : "✕ " + (c.note || "Не выдана");
+    if (c.status === "upgraded" && /успех/i.test(c.note || "")) s.style.color = "var(--ok)";
     r.append(n, s); return r;
   }));
 }
@@ -949,6 +1160,7 @@ async function loadPlates() {
 // ---------- Онлайн и лента ----------
 function feedItem(f) {
   const el = document.createElement("div"); el.className = "fi" + (f.tier >= 4 ? " hot" : ""); el.style.setProperty("--c", f.color);
+  if (f.uid) el.onclick = () => openProfile(f.uid);
   el.title = f.user + " — " + f.plate + " (" + f.rarity + (f.source && f.source.startsWith("case") ? ", кейс" : f.source === "upgrade" ? ", апгрейд" : "") + ")";
   if (f.avatar) { const img = document.createElement("img"); img.src = f.avatar; img.alt = ""; img.loading = "lazy"; el.append(img); }
   else { const n = document.createElement("div"); n.className = "noava"; el.append(n); }
@@ -961,7 +1173,8 @@ function feedItem(f) {
 }
 function carFeedItem(f) {
   const el = document.createElement("div"); el.className = "fi carfi"; el.style.setProperty("--c", f.color);
-  el.title = f.user + " выбил машину " + f.name + " из кейса!";
+  if (f.uid) el.onclick = () => openProfile(f.uid);
+  el.title = f.user + " выбил машину " + f.name + (f.source === "upgrade" ? " в апгрейде!" : " из кейса!");
   if (f.avatar) { const img = document.createElement("img"); img.src = f.avatar; img.alt = ""; el.append(img); }
   else { const n = document.createElement("div"); n.className = "noava"; el.append(n); }
   el.append(carPic(f));
@@ -987,6 +1200,156 @@ async function pollLive() {
     if (r.feed.length) state.feedLast = Math.max(state.feedLast, ...r.feed.map((f) => f.id));
     if (cars.length) state.feedLastCar = Math.max(state.feedLastCar, ...cars.map((f) => f.id));
   } catch {}
+}
+
+// ---------- Профиль ----------
+const prof = { uid: null, data: null, tab: "drops", drops: [], offset: 0, more: false, loading: false };
+const SOURCE = (src) => {
+  if (!src || src === "roll") return "Прокрутка";
+  if (src === "upgrade") return "Апгрейд";
+  if (src.startsWith("case:")) { const cs = CFG.cases.find((c) => "case:" + c.id === src); return "Кейс «" + (cs ? cs.name : src.slice(5)) + "»"; }
+  return src;
+};
+const STATUS = { site: "на сайте", pending: "выводится", delivering: "выводится", delivered: "в игре", sold: "продан", upgraded: "в апгрейде", failed: "возврат" };
+function when(t) {
+  const d = new Date(t), s = (Date.now() - d.getTime()) / 1000;
+  if (s < 60) return "только что";
+  if (s < 3600) return Math.floor(s / 60) + " мин назад";
+  if (s < 86400) return Math.floor(s / 3600) + " ч назад";
+  return d.toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) + " " + d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+}
+async function openProfile(uid) {
+  prof.uid = uid; prof.tab = "drops"; prof.drops = []; prof.offset = 0;
+  $("#profile").classList.remove("hidden"); document.body.style.overflow = "hidden";
+  $("#profBody").innerHTML = '<div class="empty">Загрузка…</div>';
+  try {
+    const r = await api("/api/profile/" + encodeURIComponent(uid));
+    if (prof.uid !== uid) return;
+    prof.data = r; prof.drops = r.drops; prof.more = r.more; prof.offset = r.nextOffset;
+    renderProfile();
+  } catch (e) { $("#profBody").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+}
+function closeProfile() { $("#profile").classList.add("hidden"); document.body.style.overflow = ""; prof.uid = null; }
+$("#profClose").onclick = closeProfile;
+$("#profile").onclick = (e) => { if (e.target.id === "profile") closeProfile(); };
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && prof.uid) closeProfile(); });
+$("#meBtn").onclick = () => openProfile("me");
+
+function statTile(val, label, color) {
+  const d = document.createElement("div"); d.className = "st"; if (color) d.style.setProperty("--c", color);
+  d.innerHTML = `<b>${val}</b><span>${label}</span>`; return d;
+}
+function renderProfile() {
+  const { user, stats, self } = prof.data;
+  const body = $("#profBody"); body.replaceChildren();
+  const head = document.createElement("div"); head.className = "phead";
+  head.innerHTML = `${user.avatar ? `<img src="${esc(user.avatar)}" alt="">` : '<div class="noava"></div>'}<div><h3>${esc(user.displayName || user.username || "Игрок")}${self ? ' <small>(это ты)</small>' : ""}</h3><small>${user.username ? "@" + esc(user.username) + " · " : ""}на сайте с ${new Date(user.since).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" })}</small></div>`;
+  body.append(head);
+  if (stats) {
+    const s = stats;
+    const winRate = s.upgrades ? Math.round((s.upgradeWins / s.upgrades) * 100) + "%" : "—";
+    const grid = document.createElement("div"); grid.className = "stats";
+    grid.append(
+      statTile(fmt(s.rolls), "прокруток"),
+      statTile(fmt(s.cases), "кейсов открыто"),
+      statTile(fmt(s.upgrades), "апгрейдов"),
+      statTile(s.upgrades ? fmt(s.upgradeWins) + " · " + winRate : "—", "удачных апгрейдов", "var(--ok)"),
+      statTile(fmt(s.plates), "номеров выбито"),
+      statTile(fmt(s.cars), "машин выбито", "rgb(255,150,60)"),
+      statTile(fmt(s.spent) + " ₽", "потрачено", "var(--accent)"),
+      statTile(fmt(s.earned) + " ₽", "получено с продаж")
+    );
+    body.append(grid);
+    const row = document.createElement("div"); row.className = "prow";
+    // редкости
+    const tb = document.createElement("div"); tb.className = "pbox";
+    tb.innerHTML = '<div class="t">НОМЕРА ПО РЕДКОСТИ</div>';
+    if (s.plates) {
+      tb.insertAdjacentHTML("beforeend", `<div class="tiersbar">${s.tiers.map((n, t) => (n ? `<i style="width:${(n / s.plates) * 100}%;background:${RAR[t].color}"></i>` : "")).join("")}</div>`);
+      for (let t = 6; t >= 1; t--) if (s.tiers[t]) tb.insertAdjacentHTML("beforeend", `<div class="line" style="color:${RAR[t].color}">${RAR[t].name}<span>${fmt(s.tiers[t])}</span></div>`);
+    } else tb.insertAdjacentHTML("beforeend", '<div class="line" style="color:var(--muted)">Пока ничего</div>');
+    // кейсы и лучшее
+    const bb = document.createElement("div"); bb.className = "pbox";
+    bb.innerHTML = '<div class="t">ЛУЧШЕЕ</div>';
+    if (s.bestCar) {
+      const l = document.createElement("div"); l.className = "line"; l.append(carPic(s.bestCar));
+      l.insertAdjacentHTML("beforeend", `<b style="color:${s.bestCar.color}">${esc(s.bestCar.name)}</b><span>${fmt(s.bestCar.value)} ₽</span>`); bb.append(l);
+    }
+    if (s.bestPlate) {
+      const l = document.createElement("div"); l.className = "line"; l.append(buildPlate(s.bestPlate.country, s.bestPlate.plate, "xs").el);
+      l.insertAdjacentHTML("beforeend", `<b style="color:${s.bestPlate.color}">${s.bestPlate.rarity}</b><span>${fmt(s.bestPlate.sellPrice)} ₽</span>`); bb.append(l);
+    }
+    if (!s.bestCar && !s.bestPlate) bb.insertAdjacentHTML("beforeend", '<div class="line" style="color:var(--muted)">Пока ничего</div>');
+    if (s.byCase.length) {
+      bb.insertAdjacentHTML("beforeend", '<div class="t" style="margin-top:6px">КЕЙСЫ</div>');
+      for (const c of s.byCase) bb.insertAdjacentHTML("beforeend", `<div class="line" style="color:${c.color}">${esc(c.name)}<span>${fmt(c.n)} шт.</span></div>`);
+    }
+    row.append(tb, bb);
+    body.append(row);
+  }
+  // вкладки
+  const tabs = document.createElement("div"); tabs.className = "ptabs";
+  for (const [k, label] of [["drops", "История выпадений"], ["upgrades", "Апгрейды"]]) {
+    const c = document.createElement("button"); c.className = "chip" + (prof.tab === k ? " active" : ""); c.textContent = label;
+    c.onclick = () => { prof.tab = k; renderProfile(); };
+    tabs.append(c);
+  }
+  body.append(tabs);
+  const list = document.createElement("div"); list.className = "hist"; list.id = "profList";
+  body.append(list);
+  if (prof.tab === "drops") renderDrops(list); else renderUpgradeHist(list);
+}
+function dropRow(d) {
+  const r = document.createElement("div"); r.className = "hrow";
+  const w = document.createElement("span"); w.className = "when"; w.textContent = when(d.t); w.title = new Date(d.t).toLocaleString("ru-RU");
+  r.append(w);
+  if (d.kind === "car") {
+    r.append(carPic(d));
+    r.insertAdjacentHTML("beforeend", `<span class="nm" style="color:${d.color}">🚗 ${esc(d.name)}</span>`);
+  } else {
+    r.append(buildPlate(d.country, d.plate, "xs").el);
+    r.insertAdjacentHTML("beforeend", `<span class="nm" style="color:${d.color}">${d.rarity}</span>`);
+  }
+  r.insertAdjacentHTML("beforeend", `<span class="s" style="font-weight:700"><span class="src">${esc(SOURCE(d.source))}</span><br><span style="color:var(--muted);font-size:12px">${STATUS[d.status] || d.status}</span></span>`);
+  return r;
+}
+function renderDrops(list) {
+  if (!prof.drops.length) { list.innerHTML = '<div class="empty">Ещё ничего не выпадало</div>'; return; }
+  list.replaceChildren(...prof.drops.map(dropRow));
+  if (prof.more) {
+    const b = document.createElement("button"); b.className = "sub loadmore"; b.textContent = "Показать ещё";
+    b.onclick = async () => {
+      if (prof.loading) return; prof.loading = true; b.disabled = true;
+      try {
+        const r = await api(`/api/profile/${encodeURIComponent(prof.uid)}?offset=${prof.offset}`);
+        prof.drops.push(...r.drops); prof.more = r.more; prof.offset = r.nextOffset;
+        renderDrops(list);
+      } catch (e) { toast(e.message); b.disabled = false; }
+      finally { prof.loading = false; }
+    };
+    list.append(b);
+  }
+}
+function upgItem(it) {
+  if (it.kind === "car") { const c = carDef(it.carId) || { name: it.name, color: "rgb(150,156,172)" }; const p = carPic(c); p.title = c.name + " · " + fmt(it.price) + " ₽"; return p; }
+  const el = buildPlate(it.country, it.plate, "xxs").el; el.title = it.plate + " · " + fmt(it.price) + " ₽"; return el;
+}
+function renderUpgradeHist(list) {
+  const ups = prof.data.upgrades || [];
+  if (!ups.length) { list.innerHTML = '<div class="empty">Апгрейдов ещё не было</div>'; return; }
+  list.replaceChildren(...ups.map((u) => {
+    const r = document.createElement("div"); r.className = "urow"; r.style.setProperty("--c", u.win ? "var(--ok)" : "var(--bad)");
+    const w = document.createElement("span"); w.className = "when"; w.textContent = when(u.t); r.append(w);
+    const items = document.createElement("div"); items.className = "items";
+    items.append(...(u.items || []).map(upgItem));
+    r.append(items);
+    r.insertAdjacentHTML("beforeend", `<span class="arr">${fmt(u.stake)} ₽ →</span>`);
+    const [kind, val] = u.target.split(":");
+    if (kind === "car") { const c = carDef(val) || { name: val, color: "#fff" }; r.append(carPic(c)); r.insertAdjacentHTML("beforeend", `<b style="color:${c.color}">${esc(c.name)}</b>`); }
+    else r.insertAdjacentHTML("beforeend", `<b style="color:${RAR[val].color}">${RAR[val].name}</b>`);
+    r.insertAdjacentHTML("beforeend", `<span class="res" style="color:${u.win ? "var(--ok)" : "var(--bad)"}">${u.win ? "✓ УСПЕХ" : "✕ сгорело"} · ${pctTxt(u.chance)}</span>`);
+    return r;
+  }));
 }
 
 // ---------- Статус ----------

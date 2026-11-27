@@ -93,6 +93,21 @@ async function initDb() {
     CREATE INDEX IF NOT EXISTS plates_feed_idx ON plates (id DESC);
     CREATE UNIQUE INDEX IF NOT EXISTS plates_norm_active
       ON plates (norm) WHERE status IN ('site','pending','delivering');
+    CREATE TABLE IF NOT EXISTS upgrades (
+      id         BIGSERIAL PRIMARY KEY,
+      user_id    BIGINT NOT NULL,
+      win        BOOLEAN NOT NULL,
+      chance     REAL NOT NULL,
+      stake      BIGINT NOT NULL,
+      goal       BIGINT NOT NULL,
+      target     TEXT NOT NULL,      -- tier:5 | car:<CarId>
+      items      JSONB NOT NULL,     -- что поставили
+      result     JSONB,              -- что получили
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    );
+    CREATE INDEX IF NOT EXISTS upgrades_user_idx ON upgrades (user_id, id DESC);
+    CREATE INDEX IF NOT EXISTS plates_user_created_idx ON plates (user_id, id DESC);
+    CREATE INDEX IF NOT EXISTS cars_user_created_idx ON cars (user_id, id DESC);
   `);
 }
 
@@ -292,12 +307,51 @@ function plateOut(p) {
 // weights: шанс редкости номера 1..6 (в процентах).
 // cars: машины из игры (только не донатные), chance — в процентах. Если машина не выпала — выпадает номер по weights.
 // id машины = атрибут CarId шаблона в ServerStorage.CarTemplates.
+// цвет машины по цене: дешёвые — синие, дорогие — золото/красный
+function carColor(value) {
+  if (value >= 20000000) return "rgb(255,84,112)";
+  if (value >= 12000000) return "rgb(255,196,56)";
+  if (value >= 5000000) return "rgb(176,110,255)";
+  if (value >= 1000000) return "rgb(70,160,255)";
+  return "rgb(86,214,120)";
+}
 const CARS = {
   LadaPriora: { name: "Lada Priora", value: 500000, color: "rgb(70,160,255)", image: "/cars/priora.webp" },
   "drift  car supra": { name: "Toyota Supra (дрифт)", value: 5000000, color: "rgb(176,110,255)", image: "/cars/supra.webp" },
   BMWM5F90: { name: "BMW M5 F90", value: 15000000, color: "rgb(255,196,56)", image: "/cars/bmw-m5-f90.webp" },
   Gelik: { name: "Mercedes-Benz G63", value: 20000000, color: "rgb(255,84,112)", image: "/cars/gelik.webp" },
 };
+// Новые машины из игры (CarId и цена — из ServerStorage.CarTemplates). Картинки сняты в Studio.
+const NEW_CARS = [
+  ["Vaz99", "ВАЗ 21099", 350000],
+  ["Lada2114", "Lada 2114", 400000],
+  ["LadaGranta2021", "Lada Granta (2021)", 700000],
+  ["ToyotaIpsum", "Toyota Ipsum", 800000],
+  ["VWPolo", "Volkswagen Polo", 900000],
+  ["SkodaOctavia", "Skoda Octavia", 1200000],
+  ["SkodaOctavia2018", "Skoda Octavia (2018)", 1600000],
+  ["LexusIS250", "Lexus IS250", 2500000],
+  ["MercedesW140", "Mercedes-Benz W140", 3000000],
+  ["VolvoV60Polestar", "Volvo V60 Polestar", 4000000],
+  ["MercedesEClass", "Mercedes-Benz E-Class", 5000000],
+  ["ToyotaPrado", "Toyota Land Cruiser Prado", 7000000],
+  ["ChevroletTahoe", "Chevrolet Tahoe", 8000000],
+  ["LexusLX570", "Lexus LX570", 10000000],
+  ["MercedesBenzE63", "Mercedes-Benz E63", 11000000],
+  ["ToyotaLC300", "Toyota Land Cruiser 300", 12000000],
+  ["MercedesCLS63", "Mercedes-AMG CLS 63", 12000000],
+  ["MercedesE63", "Mercedes-AMG E63", 13000000],
+  ["BMWX7", "BMW X7", 14000000],
+  ["PorschePanamera", "Porsche Panamera", 15000000],
+  ["AudiRS6", "Audi RS6", 16000000],
+  ["BMWM8", "BMW M8", 18000000],
+  ["MercedesG65", "Mercedes-Benz G63 AMG", 25000000],
+  ["RollsRoyceWraith", "Rolls-Royce Wraith", 35000000],
+  ["RollsRoyceCullinan", "Rolls-Royce Cullinan", 40000000],
+];
+for (const [id, name, value] of NEW_CARS) {
+  CARS[id] = { name, value, color: carColor(value), image: "/cars/" + id.toLowerCase() + ".webp", isNew: true };
+}
 const CASES = [
   { id: "start", name: "Стартовый", price: 600, color: "rgb(86,214,120)", weights: [0, 60, 30, 8, 1.9, 0.1, 0] },
   { id: "rare", name: "Редкий", price: 2000, color: "rgb(70,160,255)", weights: [0, 0, 40, 45, 14.88, 0.1, 0.02] },
@@ -322,6 +376,39 @@ const CASES = [
       { id: "Gelik", chance: 0.03 },
     ],
   },
+  {
+    // Новые машины: шанс очень маленький, чем дороже машина — тем меньше. Мифический номер — 0,005%.
+    id: "salon", name: "Новый автосалон", price: 25000, color: "rgb(56,214,230)", kind: "cars", isNew: true,
+    cover: ["RollsRoyceCullinan", "MercedesG65"],
+    weights: [0, 0, 30, 45, 24.4, 0.595, 0.005],
+    cars: [
+      { id: "Vaz99", chance: 0.4 },
+      { id: "Lada2114", chance: 0.35 },
+      { id: "LadaGranta2021", chance: 0.2 },
+      { id: "ToyotaIpsum", chance: 0.15 },
+      { id: "VWPolo", chance: 0.12 },
+      { id: "SkodaOctavia", chance: 0.08 },
+      { id: "SkodaOctavia2018", chance: 0.06 },
+      { id: "LexusIS250", chance: 0.035 },
+      { id: "MercedesW140", chance: 0.03 },
+      { id: "VolvoV60Polestar", chance: 0.02 },
+      { id: "MercedesEClass", chance: 0.015 },
+      { id: "ToyotaPrado", chance: 0.008 },
+      { id: "ChevroletTahoe", chance: 0.006 },
+      { id: "LexusLX570", chance: 0.004 },
+      { id: "MercedesBenzE63", chance: 0.003 },
+      { id: "ToyotaLC300", chance: 0.0025 },
+      { id: "MercedesCLS63", chance: 0.0025 },
+      { id: "MercedesE63", chance: 0.002 },
+      { id: "BMWX7", chance: 0.0015 },
+      { id: "PorschePanamera", chance: 0.0012 },
+      { id: "AudiRS6", chance: 0.001 },
+      { id: "BMWM8", chance: 0.0008 },
+      { id: "MercedesG65", chance: 0.0005 },
+      { id: "RollsRoyceWraith", chance: 0.0002 },
+      { id: "RollsRoyceCullinan", chance: 0.0001 },
+    ],
+  },
 ];
 for (const cs of CASES) {
   for (const c of cs.cars || []) Object.assign(c, CARS[c.id]);
@@ -341,11 +428,21 @@ function pickCar(cs) {
 }
 function carOut(c) {
   const def = CARS[c.car_id] || { color: "rgb(150,156,172)", value: 0 };
-  return { id: String(c.id), kind: "car", carId: c.car_id, name: c.car_name, color: def.color, value: def.value, image: def.image || null, status: c.status, note: c.note, source: c.source };
+  return { id: String(c.id), kind: "car", carId: c.car_id, name: c.car_name, color: def.color, value: def.value, stakeValue: carStakeValue(c.car_id), image: def.image || null, status: c.status, note: c.note, source: c.source, createdAt: c.created_at };
 }
 const UPGRADE_EDGE = 0.85; // шанс апгрейда = стоимость ставки / стоимость цели × 0.85
 const UPGRADE_MAX_CHANCE = 0.75;
-const UPGRADE_MAX_ITEMS = 6;
+const UPGRADE_MAX_ITEMS = 10;
+// Машина в ставке стоит столько, сколько за неё дают повторкой в игре (12% цены).
+// Машина-цель стоит полную цену — иначе через апгрейд можно было бы дёшево собирать дорогие машины.
+const CAR_STAKE_K = 0.12;
+function carStakeValue(carId) {
+  return Math.round(((CARS[carId] || {}).value || 0) * CAR_STAKE_K);
+}
+const UPGRADE_CARS = Object.entries(CARS)
+  .filter(([, c]) => c.value > 0)
+  .map(([id, c]) => ({ id, name: c.name, value: c.value, color: c.color, image: c.image }))
+  .sort((a, b) => a.value - b.value);
 
 function pickTier(weights) {
   const total = weights.reduce((a, b) => a + b, 0);
@@ -401,7 +498,7 @@ app.get("/api/config", (req, res) => {
     rarities: P.RARITIES,
     gameUrl: GAME_URL,
     cases: CASES,
-    upgrade: { edge: UPGRADE_EDGE, maxChance: UPGRADE_MAX_CHANCE, maxItems: UPGRADE_MAX_ITEMS },
+    upgrade: { edge: UPGRADE_EDGE, maxChance: UPGRADE_MAX_CHANCE, maxItems: UPGRADE_MAX_ITEMS, carStakeK: CAR_STAKE_K, cars: UPGRADE_CARS },
   });
 });
 
@@ -421,7 +518,7 @@ app.get("/api/live", async (req, res) => {
   // задержка 5 сек — чтобы лента не спойлерила результат, пока у игрока крутится анимация
   const rows = (
     await pool.query(
-      `SELECT p.id, p.country, p.plate, p.tier, p.source, p.created_at, u.username, u.display_name, u.avatar
+      `SELECT p.id, p.user_id, p.country, p.plate, p.tier, p.source, p.created_at, u.username, u.display_name, u.avatar
        FROM plates p JOIN users u ON u.user_id = p.user_id
        WHERE p.id > $1 AND p.created_at < now() - interval '5 seconds'
        ORDER BY p.id DESC LIMIT 30`,
@@ -430,7 +527,7 @@ app.get("/api/live", async (req, res) => {
   ).rows;
   const carRows = (
     await pool.query(
-      `SELECT c.id, c.car_id, c.car_name, c.source, c.created_at, u.username, u.display_name, u.avatar
+      `SELECT c.id, c.user_id, c.car_id, c.car_name, c.source, c.created_at, u.username, u.display_name, u.avatar
        FROM cars c JOIN users u ON u.user_id = c.user_id
        WHERE c.id > $1 AND c.created_at < now() - interval '6 seconds'
        ORDER BY c.id DESC LIMIT 10`,
@@ -447,6 +544,7 @@ app.get("/api/live", async (req, res) => {
       rarity: P.RARITIES[r.tier].name,
       color: P.RARITIES[r.tier].color,
       source: r.source,
+      uid: String(r.user_id),
       user: r.display_name || r.username || "Игрок",
       avatar: r.avatar,
       t: new Date(r.created_at).getTime(),
@@ -459,6 +557,7 @@ app.get("/api/live", async (req, res) => {
       color: (CARS[r.car_id] || {}).color || "rgb(255,196,56)",
       image: (CARS[r.car_id] || {}).image || null,
       source: r.source,
+      uid: String(r.user_id),
       user: r.display_name || r.username || "Игрок",
       avatar: r.avatar,
       t: new Date(r.created_at).getTime(),
@@ -549,7 +648,7 @@ app.get("/api/plates", auth, async (req, res) => {
     [req.uid]
   );
   const carsHistory = await pool.query(
-    `SELECT * FROM cars WHERE user_id=$1 AND status IN ('delivered','failed') ORDER BY updated_at DESC LIMIT 15`,
+    `SELECT * FROM cars WHERE user_id=$1 AND status IN ('delivered','failed','upgraded') ORDER BY updated_at DESC LIMIT 15`,
     [req.uid]
   );
   res.json({
@@ -649,37 +748,70 @@ app.post("/api/case/:id/open", auth, (req, res) => {
 
 // Апгрейд: ставим 1–6 своих номеров, выбираем редкость-цель. Победа — новый номер этой редкости,
 // проигрыш — номера сгорают. Шанс = сумма цен / средняя цена цели × 0.85 (максимум 75%).
+// Апгрейд: ставим до 10 своих номеров и машин, цель — редкость номера или конкретная машина.
+// Победа — новый номер этой редкости / машина, проигрыш — ставка сгорает.
+// Шанс = стоимость ставки / стоимость цели × 0.85 (максимум 75%).
+const idList = (v) => [...new Set((Array.isArray(v) ? v : []).map(String))].filter((x) => /^\d+$/.test(x));
 app.post("/api/upgrade", auth, (req, res) => {
-  const ids = [...new Set((Array.isArray(req.body.plateIds) ? req.body.plateIds : []).map(String))].filter((x) => /^\d+$/.test(x));
-  const target = Math.floor(Number(req.body.targetTier));
-  if (!ids.length || ids.length > UPGRADE_MAX_ITEMS) return res.status(400).json({ error: "Выберите от 1 до " + UPGRADE_MAX_ITEMS + " номеров" });
-  if (!(target >= 2 && target <= 6)) return res.status(400).json({ error: "Выберите редкость" });
+  const ids = idList(req.body.plateIds);
+  const carIds = idList(req.body.carIds);
+  const n = ids.length + carIds.length;
+  const targetCar = req.body.targetCar ? String(req.body.targetCar) : null;
+  const target = targetCar ? 0 : Math.floor(Number(req.body.targetTier));
+  if (!n || n > UPGRADE_MAX_ITEMS) return res.status(400).json({ error: "Выберите от 1 до " + UPGRADE_MAX_ITEMS + " предметов" });
+  if (targetCar && !(CARS[targetCar] && CARS[targetCar].value > 0)) return res.status(400).json({ error: "Нет такой машины" });
+  if (!targetCar && !(target >= 2 && target <= 6)) return res.status(400).json({ error: "Выберите цель" });
   const now = Date.now();
   if (now - (lastRollAt.get(req.uid) || 0) < 700) return res.status(429).json({ error: "Слишком быстро" });
   lastRollAt.set(req.uid, now);
   withTx(res, async (client) => {
-    const rows = (
-      await client.query(`SELECT * FROM plates WHERE id = ANY($1::bigint[]) AND user_id=$2 AND status='site' FOR UPDATE`, [ids, req.uid])
-    ).rows;
-    if (rows.length !== ids.length) throw httpErr(409, "Некоторые номера уже недоступны");
-    const stake = rows.reduce((a, p) => a + p.sell_price, 0);
-    const goal = P.SELL_MID[target];
-    if (stake >= goal) throw httpErr(400, "Ставка дороже цели — выберите редкость выше");
-    if (rows.some((p) => p.tier >= target)) throw httpErr(400, "Номер-ставка не может быть той же или выше редкости, что цель");
+    const rows = ids.length
+      ? (await client.query(`SELECT * FROM plates WHERE id = ANY($1::bigint[]) AND user_id=$2 AND status='site' FOR UPDATE`, [ids, req.uid])).rows
+      : [];
+    const carRows = carIds.length
+      ? (await client.query(`SELECT * FROM cars WHERE id = ANY($1::bigint[]) AND user_id=$2 AND status='site' FOR UPDATE`, [carIds, req.uid])).rows
+      : [];
+    if (rows.length !== ids.length || carRows.length !== carIds.length) throw httpErr(409, "Некоторые предметы уже недоступны");
+    const stake = rows.reduce((a, p) => a + p.sell_price, 0) + carRows.reduce((a, c) => a + carStakeValue(c.car_id), 0);
+    const goal = targetCar ? CARS[targetCar].value : P.SELL_MID[target];
+    if (stake >= goal) throw httpErr(400, "Ставка дороже цели — выберите цель дороже");
+    if (!targetCar && rows.some((p) => p.tier >= target)) throw httpErr(400, "Номер-ставка не может быть той же или выше редкости, что цель");
+    if (targetCar && carRows.some((c) => c.car_id === targetCar)) throw httpErr(400, "Нельзя ставить ту же машину, что и цель");
     const chance = Math.min(UPGRADE_MAX_CHANCE, (stake / goal) * UPGRADE_EDGE);
     const roll = crypto.randomInt(0, 1000000) / 1000000;
     const win = roll < chance;
-    await client.query(
-      `UPDATE plates SET status='upgraded', note=$2, updated_at=now() WHERE id = ANY($1::bigint[])`,
-      [ids, win ? "Апгрейд: успех" : "Апгрейд: сгорел"]
-    );
+    const note = win ? "Апгрейд: успех" : "Апгрейд: сгорел";
+    if (ids.length) await client.query(`UPDATE plates SET status='upgraded', note=$2, updated_at=now() WHERE id = ANY($1::bigint[])`, [ids, note]);
+    if (carIds.length) await client.query(`UPDATE cars SET status='upgraded', note=$2, updated_at=now() WHERE id = ANY($1::bigint[])`, [carIds, note]);
     let plate = null;
-    if (win) {
+    let car = null;
+    if (win && targetCar) {
+      const c = (
+        await client.query(
+          `INSERT INTO cars (user_id, car_id, car_name, paid, source) VALUES ($1,$2,$3,$4,'upgrade') RETURNING *`,
+          [req.uid, targetCar, CARS[targetCar].name, stake]
+        )
+      ).rows[0];
+      car = carOut(c);
+    } else if (win) {
       const row = await insertPlateOfTier(client, req.uid, target, "upgrade");
       if (!row) throw httpErr(503, "Не удалось подобрать номер, попробуйте ещё раз");
       plate = plateOut(row);
     }
-    return { win, chance, roll, plate };
+    const items = [
+      ...rows.map((p) => ({ kind: "plate", country: p.country, plate: p.plate, tier: p.tier, price: p.sell_price })),
+      ...carRows.map((c) => ({ kind: "car", carId: c.car_id, name: c.car_name, price: carStakeValue(c.car_id) })),
+    ];
+    await client.query(
+      `INSERT INTO upgrades (user_id, win, chance, stake, goal, target, items, result) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
+      [
+        req.uid, win, chance, stake, goal,
+        targetCar ? "car:" + targetCar : "tier:" + target,
+        JSON.stringify(items),
+        JSON.stringify(plate ? { kind: "plate", country: plate.country, plate: plate.plate, tier: plate.tier } : car ? { kind: "car", carId: car.carId } : null),
+      ]
+    );
+    return { win, chance, roll, plate, car };
   });
 });
 
@@ -699,6 +831,128 @@ app.post("/api/plates/sell-all", auth, (req, res) => {
     const { available } = await availableFor(client, req.uid, false);
     return { count: rows.length, sum, balance: available };
   });
+});
+
+// ---------- Профиль: статистика и история выпадений ----------
+// /api/profile/me — свой профиль, /api/profile/<userId> — чужой (по клику в ленте)
+app.get("/api/profile/:uid", async (req, res) => {
+  try {
+    const self = req.params.uid === "me" || (req.session && req.params.uid === req.session.uid);
+    const uid = req.params.uid === "me" ? req.session && req.session.uid : req.params.uid;
+    if (!uid) return res.status(401).json({ error: "Войдите через Roblox" });
+    if (!/^\d+$/.test(String(uid))) return res.status(400).json({ error: "Неверный id" });
+    const limit = 40;
+    const offset = Math.max(0, Math.min(5000, Math.floor(Number(req.query.offset) || 0)));
+    // чужие выпадения — с задержкой 5 сек, как в ленте
+    const delay = self ? "" : "AND created_at < now() - interval '5 seconds'";
+
+    const u = (await pool.query(`SELECT user_id, username, display_name, avatar, created_at FROM users WHERE user_id=$1`, [uid])).rows[0];
+    if (!u) return res.status(404).json({ error: "Игрок не найден" });
+
+    const drops = (
+      await pool.query(
+        `SELECT * FROM (
+           SELECT 'plate' AS kind, id, country, plate, tier, sell_price, NULL AS car_id, source, status, created_at FROM plates WHERE user_id=$1 ${delay}
+           UNION ALL
+           SELECT 'car', id, NULL, NULL, NULL, NULL, car_id, source, status, created_at FROM cars WHERE user_id=$1 ${delay}
+         ) d ORDER BY created_at DESC, id DESC LIMIT $2 OFFSET $3`,
+        [uid, limit + 1, offset]
+      )
+    ).rows;
+    const more = drops.length > limit;
+
+    let stats = null;
+    let upgrades = [];
+    if (offset === 0) {
+      const ch = (
+        await pool.query(
+          `SELECT COUNT(*) FILTER (WHERE reason LIKE 'roll:%') AS rolls,
+                  COUNT(*) FILTER (WHERE reason LIKE 'case:%') AS cases,
+                  COALESCE(SUM(amount) FILTER (WHERE reason LIKE 'roll:%' OR reason LIKE 'case:%'), 0) AS spent,
+                  COALESCE(-SUM(amount) FILTER (WHERE reason LIKE 'sell:%' OR reason LIKE 'sellall:%'), 0) AS earned
+           FROM charges WHERE user_id=$1`,
+          [uid]
+        )
+      ).rows[0];
+      const byCase = (
+        await pool.query(
+          `SELECT split_part(reason, ':', 2) AS id, COUNT(*) AS n FROM charges WHERE user_id=$1 AND reason LIKE 'case:%' GROUP BY 1`,
+          [uid]
+        )
+      ).rows;
+      const tiers = (await pool.query(`SELECT tier, COUNT(*) AS n FROM plates WHERE user_id=$1 GROUP BY tier`, [uid])).rows;
+      const best = (await pool.query(`SELECT * FROM plates WHERE user_id=$1 ORDER BY tier DESC, sell_price DESC, id LIMIT 1`, [uid])).rows[0];
+      const carIds = (await pool.query(`SELECT car_id, COUNT(*) AS n FROM cars WHERE user_id=$1 GROUP BY car_id`, [uid])).rows;
+      const up = (
+        await pool.query(
+          `SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE win) AS wins, COALESCE(SUM(stake),0) AS staked FROM upgrades WHERE user_id=$1`,
+          [uid]
+        )
+      ).rows[0];
+      upgrades = (
+        await pool.query(`SELECT * FROM upgrades WHERE user_id=$1 ${delay} ORDER BY id DESC LIMIT 20`, [uid])
+      ).rows.map((x) => ({
+        id: String(x.id),
+        win: x.win,
+        chance: x.chance,
+        stake: Number(x.stake),
+        goal: Number(x.goal),
+        target: x.target,
+        items: x.items,
+        result: x.result,
+        t: x.created_at,
+      }));
+      let bestCar = null;
+      for (const c of carIds) {
+        const def = CARS[c.car_id];
+        if (def && (!bestCar || def.value > bestCar.value)) bestCar = { carId: c.car_id, name: def.name, value: def.value, color: def.color, image: def.image };
+      }
+      const tierCounts = [0, 0, 0, 0, 0, 0, 0];
+      for (const t of tiers) tierCounts[t.tier] = Number(t.n);
+      stats = {
+        rolls: Number(ch.rolls),
+        cases: Number(ch.cases),
+        byCase: CASES.map((cs) => ({ id: cs.id, name: cs.name, color: cs.color, n: Number((byCase.find((b) => b.id === cs.id) || {}).n || 0) })).filter((x) => x.n),
+        spent: Number(ch.spent),
+        earned: Number(ch.earned),
+        upgrades: Number(up.total),
+        upgradeWins: Number(up.wins),
+        upgradeStaked: Number(up.staked),
+        plates: tierCounts.reduce((a, b) => a + b, 0),
+        tiers: tierCounts,
+        cars: carIds.reduce((a, c) => a + Number(c.n), 0),
+        bestPlate: best ? plateOut(best) : null,
+        bestCar,
+      };
+    }
+
+    res.json({
+      self,
+      user: {
+        id: String(u.user_id),
+        username: u.username,
+        displayName: u.display_name,
+        avatar: u.avatar,
+        since: u.created_at,
+      },
+      stats,
+      upgrades,
+      drops: drops.slice(0, limit).map((d) => {
+        const base = { kind: d.kind, id: String(d.id), source: d.source, status: d.status, t: d.created_at };
+        if (d.kind === "car") {
+          const def = CARS[d.car_id] || { name: d.car_id, color: "rgb(150,156,172)", value: 0 };
+          return { ...base, carId: d.car_id, name: def.name, color: def.color, value: def.value, image: def.image || null };
+        }
+        const r = P.RARITIES[d.tier];
+        return { ...base, country: d.country, plate: d.plate, tier: d.tier, rarity: r.name, color: r.color, sellPrice: d.sell_price };
+      }),
+      more,
+      nextOffset: offset + limit,
+    });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: "Ошибка сервера" });
+  }
 });
 
 // ---------- API для игровых серверов ----------
